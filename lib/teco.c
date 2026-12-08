@@ -72,10 +72,11 @@
 **      25-JUL-2014 V41.15  Sneddon     Add ?
 **      25-OCT-2016 V41.16  Sneddon     Changed qset to "silently" add a '\0'
 **                                      to the end of the Q-reg string value.
+**      08-DEC-2026 V41.17  Sneddon     Incorrectly storing file bits in flags.
 **--
 */
 #define MODULE TECO
-#define VERSION "V41.16"
+#define VERSION "V41.17"
 #ifdef vms
 # ifdef VAX11C
 #  module MODULE VERSION
@@ -1047,14 +1048,14 @@ void teco_interp(void)
 		    yyy_c();
 
 		    status = teco_bakup(&ctx.txstor, ctx.zz,
-					(ctx.flags & TECO_M_FFFLAG) ? -1 : 0,
+					(ctx.flags2 & TECO_M_FFFLAG) ? -1 : 0,
 					-1, &rempg);
 		    if (status != TECO__NORMAL)
 			ERROR_CODE(status); // IO.ERR???
 
 		    yyy_c();
 
-		    ctx.flags &= ~TECO_M_EOFLAG;
+		    ctx.flags2 &= ~TECO_M_EOFLAG;
 
 		    if (rempg >= 0)
 			status = yyy_y();

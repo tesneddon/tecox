@@ -27,10 +27,11 @@
 **      18-OCT-2011 V41.00  Sneddon     Initial coding.
 **      10-NOV-2011 V41.01  Sneddon     Add tlistn.
 **      24-JUL-2014 V41.02  Sneddon     Support changes to input() callback.
+**      08-DEC-2026 V41.03  Sneddon     Incorrectly storing file bits in flags.
 **--
 */
 #define MODULE TECOIO
-#define VERSION "V41.02"
+#define VERSION "V41.03"
 #ifdef vms
 # ifdef VAX11C
 #  module MODULE VERSION
@@ -428,11 +429,11 @@ int32_t teco_getfl(chr)
         case 'R':
             ctx.inpntr = (chr == 'P') ? &inpalt : &inpnor;
 
-            ctx.flags &= ~TECO_M_EOFLAG;
+            ctx.flags2 &= ~TECO_M_EOFLAG;
             if (ctx.inpntr->tecfab != 0) {
                 if (!(ctx.inpntr->tecsts & TECO_M_TECBUF)) {
                     if (io_support.eofl(ctx.inpntr->tecfab))
-                        ctx.flags |= TECO_M_EOFLAG;
+                        ctx.flags2 |= TECO_M_EOFLAG;
                 }
 
                 ctx.qnmbr = &ctx.filbuf;
@@ -567,7 +568,7 @@ int32_t teco_getbf(ptr,
 
             if (!(ctx.inpntr->tecsts & TECO_M_TECBUF)) {
                 if (ctx.inpntr->tecsts & TECO_M_TECEOF) {
-                    ctx.flags |= TECO_M_EOFLAG;
+                    ctx.flags2 |= TECO_M_EOFLAG;
                     break;
                 }
             }
